@@ -1,19 +1,28 @@
 public class Main {
     public static void main(String[] args) {
 
-        //tipos primitivos
+        //Operadores Aritméticos
 
-        int idade = 25;
-        double salarioMensal = 1500.00;
-        char genero = 'M';
-        long diasEstudos = 365L;
-        boolean empregadoJava = true;
+        double pao = 0.75;
+        int paoQuantity = 5;
 
-        System.out.println("Idade: " + idade);
-        System.out.println("Salario Mensal: " + salarioMensal);
-        System.out.println("Genero: " + genero);
-        System.out.println("Empregado Java: " + empregadoJava);
-        System.out.println("Dias Estudos: " + diasEstudos);
+        double queijo = 1.25;
+        int queijoQuantity = 5;
+
+        double presunto = 1.25;
+        int presuntoQuantity = 5;
+
+        int pessoasQuantity = 4;
+
+
+        double custo = (pao * paoQuantity)  + (queijo * queijoQuantity) + (presunto * presuntoQuantity);
+        double pagamento = custo/pessoasQuantity;
+
+        System.out.println("O pão custa: R$" + pao + " comprou " + paoQuantity + " unidade.");
+        System.out.println("O queijo custa: R$" + queijo + " comprou " + queijoQuantity + " unidade.");
+        System.out.println("O presunto custa: R$" + presunto +  " comprou " + presuntoQuantity + " unidade.");
+        System.out.println("O custo: R$" + custo);
+        System.out.printf("O pagamento: R$%.2f" + " por pessoa",pagamento);
 
     }
 }

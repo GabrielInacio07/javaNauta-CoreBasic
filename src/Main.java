@@ -1,8 +1,6 @@
 public class Main {
     public static void main(String[] args) {
 
-        //casting
-
         double number = 10.5;
         int numberInt = (int) number;
 

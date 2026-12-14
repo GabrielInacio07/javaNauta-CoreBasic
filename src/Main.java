@@ -1,19 +1,27 @@
 public class Main {
     public static void main(String[] args) {
 
-        //tipos primitivos
+        //casting
 
-        int idade = 25;
-        double salarioMensal = 1500.00;
-        char genero = 'M';
-        long diasEstudos = 365L;
-        boolean empregadoJava = true;
+        double number = 10.5;
+        int numberInt = (int) number;
 
-        System.out.println("Idade: " + idade);
-        System.out.println("Salario Mensal: " + salarioMensal);
-        System.out.println("Genero: " + genero);
-        System.out.println("Empregado Java: " + empregadoJava);
-        System.out.println("Dias Estudos: " + diasEstudos);
+
+        String numberString = "20";
+        int numberInteger = Integer.parseInt(numberString);
+        double numberDouble = Double.parseDouble(numberString);
+        long numberLong = Long.parseLong(numberString);
+
+        System.out.println("Valor: " + number);
+        System.out.println("Valor com CASTING: " + numberInt);
+
+        System.out.println();
+
+        System.out.println("Valor em String: " + numberString);
+        System.out.println("Valor com INT (Casting): " + numberInteger);
+        System.out.println("Valor com Double (Casting): " + numberDouble);
+        System.out.println("Valor com Long (Casting): " + numberLong);
+
 
     }
 }

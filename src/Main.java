@@ -1,19 +1,26 @@
 public class Main {
     public static void main(String[] args) {
 
-        //tipos primitivos
+        //Trabalhando com String
 
-        int idade = 25;
-        double salarioMensal = 1500.00;
-        char genero = 'M';
-        long diasEstudos = 365L;
-        boolean empregadoJava = true;
+        String nome = "João";
+        String sobrenome = " da Silva";
+        //String nome2 = "João da silva";
 
-        System.out.println("Idade: " + idade);
-        System.out.println("Salario Mensal: " + salarioMensal);
-        System.out.println("Genero: " + genero);
-        System.out.println("Empregado Java: " + empregadoJava);
-        System.out.println("Dias Estudos: " + diasEstudos);
+        String nomeMinusculo = nome.toLowerCase();
+        //String nome2Minusculo = nome2.toLowerCase();
+        int nomeTamanho = nome.length();
+        String nomeCompleto = nome.concat(sobrenome);
+
+        //boolean comparable = nomeMinusculo.equals(nome2Minusculo);
+
+        System.out.println("Hello, " + nome + "!");
+        //System.out.println("Hello, " + nomeMinusculo + "!");
+        //System.out.println("Hello, " + nomeMaiusculo + "!");
+        System.out.println("tamanho do texto: " + nomeTamanho + "!");
+        System.out.println(nomeCompleto);
+        //System.out.println(comparable);
+
 
     }
 }

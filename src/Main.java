@@ -1,33 +1,43 @@
 public class Main {
     public static void main(String[] args) {
 
-<<<<<<< HEAD
-        //Estrutura condicionais.
+        int diaSemana = 1;
 
-    boolean temMoney = true;
-    boolean temCard = false;
-    int idade = 20;
+        switch (diaSemana) {
 
-//    if(temMoney && temCard){
-//        System.out.println("PEDE IFOOOOD e um ZÉ DELIVERY");
-//    }else if (temMoney || temCard){
-//        System.out.println("PEDE IFOOOOD");
-//    }else{
-//        System.out.println("Come pão com ovo");
-//    }
+            case 0:
+                System.out.println("Domingo");
+                break;
 
-    if(temMoney && temCard){
-        System.out.println("PEDE IFOOOOD e um ZÉ DELIVERY");
-    }else if (temMoney || temCard){
-        System.out.println("PEDE IFOOOOD");
-    }else{
-        System.out.println("Come pão com ovo");
-    }
+            case 1:
+                System.out.println("Segunda");
 
-        //operador ternario
-        String mensagem = idade >= 18 ? "Você é de maior" : "Você é de menor";
+                break;
 
-        System.out.println(mensagem);
+            case 2:
+                System.out.println("Terça");
+                break;
+
+            case 3:
+                System.out.println("Quarta");
+                break;
+
+            case 4:
+                System.out.println("Quinta");
+                break;
+
+            case 5:
+                System.out.println("Sexta");
+                break;
+
+            case 6:
+                System.out.println("Sabado");
+                break;
+
+            default:
+                System.out.println("Dia inválido");
+        }
+
 
     }
 }

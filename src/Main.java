@@ -1,70 +1,65 @@
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import java.util.HashMap;
 
 public class Main {
     public static void main(String[] args) {
 
-        List<String> lista = new ArrayList<>();
+        HashMap<String, Integer> estoque = new HashMap<>();
 
-        // add(elemento): adiciona no final
-        lista.add("Pão");
-        lista.add("Presunto");
-        lista.add("Queijo");
+        // put(chave, valor): cadastra produtos
+        estoque.put("Arroz", 10);
+        estoque.put("Feijão", 5);
+        estoque.put("Leite", 0);
+        System.out.println("Estoque inicial: " + estoque);
 
-        // add(posição, elemento): adiciona numa posição específica
-        lista.add(2, "Hambúrguer");
-        System.out.println("Lista inicial: " + lista);
+        // size(): quantos produtos diferentes estão cadastrados
+        System.out.println("Produtos cadastrados: " + estoque.size());   // 3
 
-        // size(): quantidade de itens
-        System.out.println("Tamanho: " + lista.size());
+        // containsKey(chave): o produto existe no cadastro?
+        System.out.println("Tem Arroz cadastrado? " + estoque.containsKey("Arroz"));   // true
+        System.out.println("Tem Café cadastrado? " + estoque.containsKey("Café"));     // false
 
-        // get(posição): pega o item de uma posição (começa em 0)
-        System.out.println("Primeiro item: " + lista.get(0));
-        System.out.println("Último item: " + lista.get(lista.size() - 1));
-
-        // set(posição, elemento): substitui o item de uma posição
-        lista.set(1, "Peito de peru");
-        System.out.println("Depois do set: " + lista);
-
-        // contains(elemento): verifica se o item existe (true/false)
-        System.out.println("Tem Queijo? " + lista.contains("Queijo"));
-        System.out.println("Tem Alface? " + lista.contains("Alface"));
-
-        // indexOf(elemento): posição do item (-1 se não existir)
-        System.out.println("Posição do Queijo: " + lista.indexOf("Queijo"));
-
-        // remove(elemento): remove pelo valor
-        lista.remove("Hambúrguer");
-        System.out.println("Depois de remover Hambúrguer: " + lista);
-
-        // remove(posição): remove pela posição
-        lista.remove(0);
-        System.out.println("Depois de remover a posição 0: " + lista);
-
-        // Collections.sort(lista): ordena em ordem alfabética
-        lista.add("Alface");
-        lista.add("Tomate");
-        Collections.sort(lista);
-        System.out.println("Ordenada: " + lista);
-
-        // for-each: percorre a lista
-        System.out.println("--- Itens ---");
-        for (String item : lista) {
-            System.out.println(item);
+        // containsValue(valor): algum produto tem essa quantidade?
+        // Uso prático: descobrir se tem algum produto zerado
+        if (estoque.containsValue(0)) {
+            System.out.println("Atenção: existe produto sem estoque!");
         }
 
-        // for com índice: útil quando precisa da posição
-        for (int i = 0; i < lista.size(); i++) {
-            System.out.println(i + " - " + lista.get(i));
+        // get(chave): consulta a quantidade (valor) de um produto
+        System.out.println("Quantidade de Feijão: " + estoque.get("Feijão"));   // 5
+
+        // put em chave que já existe: ATUALIZA o valor
+        // Uso prático: vendeu 3 pacotes de arroz
+        estoque.put("Arroz", estoque.get("Arroz") - 3);
+        System.out.println("Arroz depois da venda: " + estoque.get("Arroz"));   // 7
+
+        // getOrDefault(chave, padrão): consulta sem risco de null
+        System.out.println("Quantidade de Café: " + estoque.getOrDefault("Café", 0));   // 0
+
+        // containsKey antes de vender: evita erro com produto inexistente
+        String produto = "Café";
+        if (estoque.containsKey(produto)) {
+            System.out.println("Vendendo " + produto);
+        } else {
+            System.out.println(produto + " não está cadastrado.");
         }
 
-        // isEmpty(): verifica se está vazia
-        System.out.println("Está vazia? " + lista.isEmpty());
+        // remove(chave): tira o produto do cadastro
+        estoque.remove("Leite");
+        System.out.println("Depois de remover Leite: " + estoque);
+        System.out.println("Produtos cadastrados: " + estoque.size());   // 2
+
+        // percorrendo: relatório do estoque
+        System.out.println("--- Relatório ---");
+        for (String chave : estoque.keySet()) {
+            int quantidade = estoque.get(chave);
+            System.out.println(chave + " => " + quantidade + " unidades");
+        }
+
+        // isEmpty(): o estoque está vazio?
+        System.out.println("Estoque vazio? " + estoque.isEmpty());   // false
 
         // clear(): apaga tudo
-        lista.clear();
-        System.out.println("Depois do clear: " + lista);
-        System.out.println("Está vazia? " + lista.isEmpty());
+        estoque.clear();
+        System.out.println("Depois do clear, estoque vazio? " + estoque.isEmpty());   // true
     }
 }
